@@ -8,11 +8,19 @@
 
 ## ✅ Otimizações Aplicadas
 
-### 1. Preload do Video Poster (100104.webp)
+### 1. Preload do Video Poster com fetchpriority (100104.webp)
 - **Impacto:** ALTO — Melhora descoberta de recursos LCP
-- **Mudança:** Adicionado `<link rel="preload" as="image" href="img/100104.webp">` no `<head>`
+- **Mudança:** Adicionado `<link rel="preload" as="image" href="img/100104.webp" fetchpriority="high">` no `<head>`
 - **Linha:** 9 (após preload de 115104.webp)
-- **Benefício:** Navegador carrega poster do vídeo com prioridade, reduzindo delay visual
+- **Benefício:** Navegador carrega poster do vídeo com prioridade MÁXIMA, reduzindo delay visual
+- **Resultado esperado:** Melhora no score LCP Discovery
+
+### 2. CSS Inline (mirror-fixes.css)
+- **Impacto:** MÉDIO — Elimina render blocking de 150ms
+- **Mudança:** Inline do conteúdo de `mirror-fixes.css` (1,3 KiB) direto no `<head>`
+- **Linha:** ~262-320 (bloco `<style id="mirror-fixes-inline">`)
+- **Benefício:** CSS crítico carrega instantaneamente, sem bloqueio de render
+- **Trade-off:** +1,3 KiB no HTML, mas elimina 1 request HTTP + 150ms de bloqueio
 
 ---
 
